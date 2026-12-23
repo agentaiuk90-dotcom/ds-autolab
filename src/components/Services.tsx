@@ -8,10 +8,13 @@ import {
   Cpu,
   Gauge,
   Wind,
-  Truck,
+  Ship,
   CheckCircle2,
   Phone,
-  Clock,
+  SearchCheck,
+  FileCheck2,
+  Wrench,
+  KeyRound,
 } from 'lucide-react';
 import { serviceCategories, siteData } from '../config/siteData';
 import { MStripes } from './Logo';
@@ -24,13 +27,13 @@ const serviceIconMap: Record<string, React.ReactNode> = {
   'modyfikacje-sterownikow': <Cpu className="h-5 w-5" />,
   'hamownia-drogowa': <Gauge className="h-5 w-5" />,
   'serwis-fap-dpf-egr': <Wind className="h-5 w-5" />,
-  'pomoc-drogowa': <Truck className="h-6 w-6" />,
+  'import-usa-kanada-item': <Ship className="h-6 w-6" />,
 };
 
 export const Services: React.FC = () => {
   const electronicsCat = serviceCategories[0];
   const tuningCat = serviceCategories[1];
-  const roadsideCat = serviceCategories[2];
+  const importCat = serviceCategories[2];
 
   return (
     <section id="uslugi" className="relative py-20 sm:py-28 bg-[#090A0F]">
@@ -50,11 +53,12 @@ export const Services: React.FC = () => {
             </span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black italic uppercase tracking-tight text-white">
-            Kompleksowa Elektronika, Moc i Wsparcie na Drodze
+            Kompleksowa Elektronika, Moc i Import z USA i Kanady
           </h2>
           <p className="mt-4 text-slate-400 text-base sm:text-lg">
             Łączymy wiedzę z zakresu nowoczesnej elektroniki pojazdowej, indywidualnego strojenia
-            ECU/TCU oraz całodobowego wsparcia drogowego od poniedziałku do piątku.
+            ECU/TCU oraz bezpiecznego sprowadzania i konwersji aut z rynku amerykańskiego i
+            kanadyjskiego.
           </p>
         </motion.div>
 
@@ -165,43 +169,68 @@ export const Services: React.FC = () => {
           </div>
         </div>
 
-        {/* Category 3: Pomoc Drogowa Banner Card */}
+        {/* Category 3: Import Pojazdów z USA i Kanady */}
         <motion.div
-          id="pomoc-drogowa"
+          id="import-usa"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="mt-16 relative rounded-2xl border border-[#E4002B]/40 bg-carbon-card p-6 sm:p-8 lg:p-10 overflow-hidden shadow-[0_12px_45px_rgba(228,0,43,0.12)]"
+          className="mt-16 relative rounded-2xl border border-[#00A0DF]/40 bg-carbon-card p-6 sm:p-8 lg:p-10 overflow-hidden shadow-[0_12px_45px_rgba(0,160,223,0.12)]"
         >
           <div className="absolute top-0 inset-x-0 h-1 bg-m-gradient" />
-          <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-[#E4002B]/12 blur-[80px]" />
+          <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-[#00A0DF]/12 blur-[80px]" />
 
           <div className="relative grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E4002B]/40 bg-[#E4002B]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white mb-4">
-                <Clock className="h-3.5 w-3.5 text-[#E4002B]" />
-                <span>{siteData.openingHours.weekdaysLabel}: {siteData.openingHours.weekdaysHours}</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#00A0DF]/40 bg-[#00A0DF]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00A0DF] mb-4">
+                <Ship className="h-3.5 w-3.5" />
+                <span>{importCat.items[0].badge}</span>
               </div>
 
               <h3 className="font-display text-2xl sm:text-3xl font-black italic uppercase text-white flex items-center gap-3">
-                <Truck className="h-7 w-7 text-[#E4002B] shrink-0" />
-                <span>{roadsideCat.items[0].title}</span>
+                <Ship className="h-7 w-7 text-[#00A0DF] shrink-0" />
+                <span>{importCat.items[0].title}</span>
               </h3>
 
               <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                {roadsideCat.items[0].description}
+                {importCat.items[0].description}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-3">
-                {roadsideCat.items[0].highlights.map((hl) => (
-                  <span
-                    key={hl}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#232838] bg-[#090A0F]/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-200"
+              {/* 4-step import process */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  {
+                    icon: <SearchCheck className="h-4 w-4 text-[#00A0DF]" />,
+                    step: '01. Dobór i weryfikacja',
+                    desc: 'Raporty Carfax / AutoCheck, analiza szkód i realny kosztorys przed licytacją.',
+                  },
+                  {
+                    icon: <FileCheck2 className="h-4 w-4 text-[#00A0DF]" />,
+                    step: '02. Licytacja, fracht i cło',
+                    desc: 'Zakup na aukcjach Copart / IAAI, transport morski oraz pełna odprawa celno-skarbowa.',
+                  },
+                  {
+                    icon: <Wrench className="h-4 w-4 text-[#E4002B]" />,
+                    step: '03. Konwersja USA → EU',
+                    desc: 'Przeróbka lamp i kierunkowskazów, spolszczenie menu, fale radiowe i mapy Europy.',
+                  },
+                  {
+                    icon: <KeyRound className="h-4 w-4 text-[#E4002B]" />,
+                    step: '04. Odbiór gotowego auta',
+                    desc: 'Kompleksowa diagnostyka i przygotowanie pojazdu do bezproblemowej rejestracji w PL.',
+                  },
+                ].map((stage) => (
+                  <div
+                    key={stage.step}
+                    className="rounded-xl border border-[#232838] bg-[#090A0F]/80 p-3.5"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-[#00A0DF]" />
-                    {hl}
-                  </span>
+                    <p className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+                      {stage.icon}
+                      <span>{stage.step}</span>
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">{stage.desc}</p>
+                  </div>
                 ))}
               </div>
             </div>
@@ -209,13 +238,13 @@ export const Services: React.FC = () => {
             <div className="lg:col-span-4 flex flex-col items-stretch sm:items-start lg:items-end justify-center gap-3">
               <a
                 href={siteData.contact.phoneHref}
-                className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#E4002B] hover:bg-[#c80026] px-6 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_0_28px_rgba(228,0,43,0.35)] transition-all active:scale-[0.98] w-full lg:w-auto"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#00A0DF] via-[#1E2B7B] to-[#E4002B] px-6 py-4 text-base sm:text-lg font-extrabold text-white shadow-[0_0_28px_rgba(0,160,223,0.3)] hover:brightness-110 transition-all active:scale-[0.98] w-full lg:w-auto"
               >
                 <Phone className="h-5 w-5" />
-                <span>Wezwij: {siteData.contact.phoneDisplay}</span>
+                <span>Zapytaj o import: {siteData.contact.phoneDisplay}</span>
               </a>
               <p className="text-xs text-slate-400 text-center lg:text-right">
-                {siteData.openingHours.weekendLabel}: {siteData.openingHours.weekendHours}
+                Bezpłatna wstępna wycena sprowadzenia i konwersji pod Twój budżet
               </p>
             </div>
           </div>

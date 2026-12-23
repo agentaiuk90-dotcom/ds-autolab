@@ -65,9 +65,9 @@ export const ReviewsSocial: React.FC = () => {
 
               <p className="mt-5 text-sm text-slate-300 leading-relaxed">
                 Oficjalna wizytówka:{' '}
-                <span className="text-white font-semibold">{siteData.googleBusinessName}</span>.
-                Klienci doceniają trafną diagnostykę, skuteczne modyfikacje elektroniki oraz szybki
-                dojazd pomocy drogowej.
+                <span className="text-white font-semibold">{siteData.brandName}</span>.
+                Klienci doceniają trafną diagnostykę, skuteczne modyfikacje elektroniki oraz
+                kompleksową obsługę samochodów sprowadzanych z USA i Kanady.
               </p>
             </div>
 

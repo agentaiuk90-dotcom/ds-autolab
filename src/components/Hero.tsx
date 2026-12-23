@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Phone, ShieldAlert, Star, Gauge, Cpu, MapPin, Clock, ChevronRight } from 'lucide-react';
+import { Phone, Ship, Star, Gauge, Cpu, MapPin, Clock, ChevronRight } from 'lucide-react';
 import { MStripes } from './Logo';
 import { siteData } from '../config/siteData';
 
@@ -71,8 +71,8 @@ export const Hero: React.FC = () => {
             >
               Precyzyjna diagnostyka, indywidualne modyfikacje sterowników silnika i skrzyń biegów z
               pomiarem na hamowni drogowej, pełne konwersje aut z USA oraz{' '}
-              <span className="text-white font-semibold">całodobowa pomoc drogowa (Pn–Pt)</span> w
-              Biłgoraju i okolicach.
+              <span className="text-white font-semibold">kompleksowy import pojazdów z USA i Kanady</span>{' '}
+              — wszystko w jednym miejscu w Biłgoraju.
             </motion.p>
 
             {/* Primary & Secondary CTAs */}
@@ -94,11 +94,11 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href="#pomoc-drogowa"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#E4002B]/50 bg-[#E4002B]/12 hover:bg-[#E4002B] px-6 py-3.5 text-sm sm:text-base font-bold text-white transition-all duration-300 active:scale-[0.98]"
+                href="#import-usa"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#00A0DF]/50 bg-[#00A0DF]/12 hover:bg-[#00A0DF] px-6 py-3.5 text-sm sm:text-base font-bold text-white transition-all duration-300 active:scale-[0.98]"
               >
-                <ShieldAlert className="h-4 w-4 sm:h-5 sm:w-5 text-[#E4002B] group-hover:text-white transition-colors" />
-                <span>Pomoc Drogowa 24h (Pn–Pt)</span>
+                <Ship className="h-4 w-4 sm:h-5 sm:w-5 text-[#00A0DF] group-hover:text-white transition-colors" />
+                <span>Import aut z USA i Kanady</span>
               </a>
             </motion.div>
 
@@ -153,23 +153,23 @@ export const Hero: React.FC = () => {
               <div className="space-y-3.5">
                 {[
                   {
+                    label: 'Import z USA i Kanady',
+                    detail: 'Zakup, transport, odprawa i konwersja EU',
+                    accent: '#00A0DF',
+                  },
+                  {
                     label: 'Konwersje USA → Europa',
                     detail: 'Menu PL • Mapy • Kierunkowskazy EU',
-                    accent: '#00A0DF',
+                    accent: '#1E2B7B',
                   },
                   {
                     label: 'Modyfikacje ECU & TCU',
                     detail: 'Indywidualne strojenie silnika i skrzyni',
-                    accent: '#1E2B7B',
-                  },
-                  {
-                    label: 'Hamownia Drogowa',
-                    detail: 'Realny pomiar mocy KM i momentu Nm',
                     accent: '#E4002B',
                   },
                   {
-                    label: 'Serwis FAP / DPF / EGR',
-                    detail: 'Diagnostyka komputerowa i naprawa',
+                    label: 'Hamownia Drogowa & DPF/EGR',
+                    detail: 'Pomiar mocy KM/Nm i serwis spalin',
                     accent: '#00A0DF',
                   },
                 ].map((item) => (

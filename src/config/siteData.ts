@@ -1,7 +1,7 @@
 export const siteData = {
   brandName: 'DS AutoLab',
-  googleBusinessName: 'DS AUTOLAB – D.S Pomoc Drogowa Autoelektronika',
-  tagline: 'Autoelektronika • Tuning ECU/TCU • Konwersje USA–EU • Pomoc Drogowa',
+  googleBusinessName: 'DS AutoLab — Autoelektronika, Tuning & Import z USA i Kanady',
+  tagline: 'Autoelektronika • Tuning ECU/TCU • Konwersje USA–EU • Import z USA i Kanady',
   location: {
     street: 'ul. Cegielniana 72',
     postalCode: '23-400',
@@ -32,9 +32,9 @@ export const siteData = {
   },
   navLinks: [
     { label: 'Usługi', href: '#uslugi' },
+    { label: 'Import USA & Kanada', href: '#import-usa' },
     { label: 'Hamownia & Tuning', href: '#hamownia' },
     { label: 'Konwersje USA-EU', href: '#konwersje' },
-    { label: 'Pomoc Drogowa', href: '#pomoc-drogowa' },
     { label: 'Opinie', href: '#opinie' },
     { label: 'Kontakt', href: '#kontakt' },
   ],
@@ -125,18 +125,23 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
-    id: 'pomoc-drogowa-kat',
-    title: 'Pomoc Drogowa 24h (Pn–Pt)',
-    subtitle: 'Szybka reakcja na awarie na drodze, diagnostyka mobilna i bezpieczny transport pojazdu.',
+    id: 'import-usa-kanada',
+    title: 'Import Pojazdów z USA i Kanady',
+    subtitle: 'Kompleksowe sprowadzanie samochodów z aukcji w USA i Kanadzie — od wyszukania po pełną konwersję EU w naszym warsztacie.',
     accentColor: 'navy',
     items: [
       {
-        id: 'pomoc-drogowa',
-        title: 'Szybki wyjazd, wsparcie awaryjne i transport',
+        id: 'import-usa-kanada-item',
+        title: 'Import pojazdów z USA i Kanady pod klucz',
         description:
-          'Całodobowa pomoc drogowa od poniedziałku do piątku na terenie Biłgoraja i okolic. Bezpieczny załadunek, transport do naszego warsztatu autoelektroniki lub pod wskazany adres.',
-        highlights: ['Dostępność 24h (Pn–Pt)', 'Biłgoraj i okolice', 'Transport bezpośrednio na warsztat'],
-        badge: 'Czynne 24h Pn–Pt',
+          'Pomagamy w bezpiecznym zakupie i sprowadzeniu wymarzonego auta z rynku amerykańskiego i kanadyjskiego (Copart, IAAI). Weryfikujemy historię pojazdu, organizujemy licytację, transport morski i lądowy, odprawę celno-skarbową, a na miejscu w DS AutoLab wykonujemy pełną konwersję USA → Europa (oświetlenie, spolszczenie menu, mapy, kodowanie) — odbierasz samochód w pełni gotowy na polskie drogi.',
+        highlights: [
+          'Wyszukanie i weryfikacja historii (Carfax / AutoCheck)',
+          'Licytacja Copart / IAAI, transport morski i odprawa celna',
+          'Pełna konwersja USA → Europa na miejscu w DS AutoLab',
+          'Przejrzysta kalkulacja kosztów przed zakupem',
+        ],
+        badge: 'Pod klucz USA & Kanada',
       },
     ],
   },

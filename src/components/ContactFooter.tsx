@@ -16,11 +16,11 @@ export const ContactFooter: React.FC = () => {
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black italic uppercase tracking-tight text-white">
-              Odwiedź Warsztat lub Zadzwoń po Pomoc
+              Odwiedź Warsztat lub Zadzwoń po Wycenę
             </h2>
             <p className="mt-3 text-slate-400 text-base sm:text-lg">
-              Masz pytania o konwersję USA–EU, modyfikację sterownika lub potrzebujesz pilnej pomocy
-              drogowej? Zadzwoń bezpośrednio — doradzimy i wycenimy usługę.
+              Masz pytania o import auta z USA lub Kanady, konwersję USA–EU albo modyfikację
+              sterownika? Zadzwoń bezpośrednio — doradzimy i wycenimy usługę.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export const ContactFooter: React.FC = () => {
                 <Phone className="h-5 w-5" />
               </div>
               <p className="mt-4 text-xs font-tech uppercase tracking-wider text-slate-400">
-                Telefon / Pomoc Drogowa
+                Telefon / Wycena
               </p>
               <p className="mt-1 font-display text-xl font-black italic text-white group-hover:text-[#00A0DF] transition-colors">
                 {siteData.contact.phoneDisplay}
@@ -145,8 +145,9 @@ export const ContactFooter: React.FC = () => {
             <div className="md:col-span-5">
               <Logo className="h-12 w-auto" />
               <p className="mt-4 text-sm text-slate-400 max-w-sm leading-relaxed">
-                {siteData.googleBusinessName}. Autoelektronika, konwersje USA–Europa, modyfikacje
-                sterowników ECU/TCU, hamownia drogowa i pomoc drogowa w Biłgoraju.
+                {siteData.googleBusinessName}. Autoelektronika, import pojazdów z USA i Kanady,
+                konwersje USA–Europa, modyfikacje sterowników ECU/TCU oraz hamownia drogowa w
+                Biłgoraju.
               </p>
             </div>
 
